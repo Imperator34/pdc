@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tournois – Paulhan Darts Club</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .ligne-tournoi{padding:12px 14px;border-bottom:1px solid var(--trait);cursor:pointer;border-radius:6px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .ligne-tournoi:hover{background:var(--carte2)}
+  .ligne-tournoi.termine{opacity:.6}
+  .ligne-tournoi .details{color:var(--discret);font-size:13px}
+  .etiquette{font-size:11px;color:var(--or);border:1px solid var(--trait);border-radius:99px;padding:2px 8px;white-space:nowrap}
+  #recherche{width:100%;max-width:420px;margin-bottom:16px}
+  #zoneFiche{display:none;margin-top:20px}
+  #zoneFiche.ouverte{display:block}
+  #boutonAjouter{display:none;margin-bottom:16px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .champ{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+  .champ label{font-size:13px;color:var(--discret)}
+  .champ input,.champ select{padding:10px;border-radius:6px;border:1px solid var(--trait);background:var(--carte2);color:inherit}
+  .fenetre-fond{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:16px;z-index:50;overflow-y:auto}
+  .fenetre-fond.ouverte{display:flex}
+  .fenetre{width:100%;max-width:520px}
+  .ligne-double{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:600px){.ligne-double{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="contenu">
+  <h1>Tournois</h1>
+
+  <button id="boutonAjouter" class="bouton">+ Nouveau tournoi</button>
+
+  <input id="recherche" type="search" placeholder="Rechercher un tournoi ou un lieu…">
+
+  <section id="listeTournois"></section>
+
+  <section id="zoneFiche">
+    <div class="carte" id="contenuFiche"></div>
+    <div class="actions" id="actionsFiche"></div>
+  </section>
+</main>
+
+<div class="fenetre-fond" id="fenetreFond">
+  <div class="carte fenetre">
+    <h2 id="titreFormulaire">Nouveau tournoi</h2>
+    <form id="formulaireTournoi">
+      <div class="champ"><label for="champNom">Nom du tournoi *</label><input id="champNom" required></div>
+      <div class="ligne-double">
+        <div class="champ"><label for="champDate">Date *</label><input id="champDate" type="date" required></div>
+        <div class="champ"><label for="champLieu">Lieu</label><input id="champLieu"></div>
+      </div>
+      <div class="ligne-double">
+        <div class="champ"><label for="champType">Type de participation *</label>
+          <select id="champType" required>
+            <option value="individuel">Individuel</option>
+            <option value="equipe2">Équipe de 2</option>
+            <option value="equipe3">Équipe de 3</option>
+            <option value="equipe4">Équipe de 4</option>
+          </select>
+        </div>
+        <div class="champ"><label for="champFormat">Format *</label>
+          <select id="champFormat" required>
+            <option value="poules_finales">Poules + phases finales</option>
+            <option value="elimination_directe">Élimination directe</option>
+            <option value="double_elimination">Double élimination</option>
+          </select>
+        </div>
+      </div>
+      <div class="ligne-double">
+        <div class="champ"><label for="champManches">Format de match *</label>
+          <select id="champManches" required>
+            <option value="3">3 manches gagnantes</option>
+            <option value="5">5 manches gagnantes</option>
+          </select>
+        </div>
+        <div class="champ"><label for="champQualifies">Qualifiés par poule</label><input id="champQualifies" type="number" min="1" value="2"></div>
+      </div>
+      <label class="case"><input type="checkbox" id="champPetiteFinale"> Petite finale (3e place)</label>
+      <div class="champ" style="margin-top:12px"><label for="champStatut">Statut</label>
+        <select id="champStatut">
+          <option value="brouillon">Brouillon</option>
+          <option value="inscriptions_ouvertes">Inscriptions ouvertes</option>
+          <option value="en_cours">En cours</option>
+          <option value="termine">Terminé</option>
+        </select>
+      </div>
+      <p id="messageFormulaire" class="discret"></p>
+      <div class="actions">
+        <button type="submit" class="bouton">Enregistrer</button>
+        <button type="button" class="bouton secondaire" id="boutonAnnuler">Annuler</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script type="module" src="js/menu.js"></script>
+<script type="module" src="js/tournois.js"></script>
+</body>
+</html>

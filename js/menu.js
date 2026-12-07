@@ -10,7 +10,7 @@ import { utilisateurConnecte, seDeconnecter } from './authentification.js';
 const pages = [
   { icone: '🏠', nom: 'Accueil',     fichier: 'index.html',        disponible: true  },
   { icone: '👥', nom: 'Membres',     fichier: 'membres.html',      disponible: true  },
-  { icone: '🎯', nom: 'Tournois',    fichier: 'tournois.html',     disponible: false },
+  { icone: '🎯', nom: 'Tournois',    fichier: 'tournois.html',     disponible: true  },
   { icone: '🏆', nom: 'Classements', fichier: 'classements.html',  disponible: false }
 ];
 
