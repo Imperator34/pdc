@@ -201,3 +201,41 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--or)}
   .menulateral.ouvert ~ .fondmenu{display:block}
   .contenu{margin-left:0;padding:70px 16px 24px}
 }
+
+/* ---------- Accueil / tableau de bord (S6) ---------- */
+.bienvenue{margin-bottom:22px}
+.bienvenue h1{margin:0 0 4px}
+.date-jour{color:var(--discret);font-size:13px;margin:6px 0 0;text-transform:capitalize}
+
+.chiffres-cles{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+  margin-bottom:16px;
+}
+.chiffre{
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  margin-bottom:0;
+}
+.chiffre .icone{font-size:26px}
+.chiffre strong{font-size:32px;color:var(--orange);line-height:1.1}
+.chiffre span:last-child{font-size:13px;color:var(--discret)}
+
+.acces-rapide{display:flex;flex-wrap:wrap;gap:10px}
+
+.statut{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:13px;
+  padding:12px 16px;
+}
+
+@media(max-width:600px){
+  .chiffres-cles{grid-template-columns:1fr}
+  .chiffre{flex-direction:row;justify-content:center;gap:12px}
+}

@@ -8,24 +8,77 @@
 </head>
 <body>
   <main class="contenu">
-    <h1>Paulhan Darts Club</h1>
-    <p class="soustitre">🎯 Site en construction – bientôt en ligne !</p>
-    <div class="carte">
-      <p id="etatBase" class="message">⏳ Test de connexion à la base…</p>
-    </div>
+
+    <section class="carte bienvenue">
+      <h1>Paulhan Darts Club</h1>
+      <p class="soustitre">Bienvenue au club ! 🎯</p>
+      <p class="date-jour" id="dateJour"></p>
+    </section>
+
+    <section class="chiffres-cles">
+      <div class="carte chiffre">
+        <span class="icone">👥</span>
+        <strong id="nbMembres">0</strong>
+        <span>Membres</span>
+      </div>
+      <div class="carte chiffre">
+        <span class="icone">🏆</span>
+        <strong id="nbTournois">0</strong>
+        <span>Tournois à venir</span>
+      </div>
+      <div class="carte chiffre">
+        <span class="icone">🎯</span>
+        <strong id="nbMatchs">0</strong>
+        <span>Matchs cette saison</span>
+      </div>
+    </section>
+
+    <section class="carte">
+      <h2>🗓️ Prochain tournoi</h2>
+      <p class="message">Aucun tournoi programmé pour le moment.</p>
+    </section>
+
+    <section class="carte">
+      <h2>📊 Derniers résultats</h2>
+      <p class="message">Aucun résultat pour le moment.</p>
+    </section>
+
+    <section class="carte">
+      <h2>⚡ Accès rapide</h2>
+      <div class="acces-rapide">
+        <a class="bouton" href="membres.html">Membres</a>
+        <a class="bouton" href="tournois.html">Tournois</a>
+        <a class="bouton" href="classements.html">Classements</a>
+      </div>
+    </section>
+
+    <section class="carte statut">
+      <span id="voyantBase">⏳</span>
+      <span id="etatBase" class="message">Test de connexion à la base…</span>
+    </section>
+
   </main>
 
   <script type="module" src="js/menu.js"></script>
   <script type="module">
     import { testerConnexion } from './js/supabaseClient.js';
 
-    const zone = document.getElementById('etatBase');
-    const resultat = await testerConnexion();
+    // Date du jour en français
+    const maintenant = new Date();
+    document.getElementById('dateJour').textContent =
+      maintenant.toLocaleDateString('fr-FR', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      });
 
-    if (resultat.ok) {
-      zone.textContent = '🟢 Connexion à la base OK';
-    } else {
-      zone.textContent = '🔴 Erreur de connexion : ' + resultat.message;
+    // Test de connexion à la base
+    try {
+      const ok = await testerConnexion();
+      document.getElementById('voyantBase').textContent = ok ? '🟢' : '🔴';
+      document.getElementById('etatBase').textContent =
+        ok ? 'Base de données connectée' : 'Base de données injoignable';
+    } catch (e) {
+      document.getElementById('voyantBase').textContent = '🔴';
+      document.getElementById('etatBase').textContent = 'Base de données injoignable';
     }
   </script>
 </body>
