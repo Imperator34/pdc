@@ -6,153 +6,157 @@
 import { supabase } from './supabaseClient.js';
 import { estAdministrateur } from './authentification.js';
 
-// Valeurs acceptées par la base (contrainte tournois_format_check)
-const formats = [
-  { valeur: 'poules_phases_finales', libelle: 'Poules + phases finales' },
-  { valeur: 'elimination_directe',   libelle: 'Élimination directe' },
-  { valeur: 'double_elimination',    libelle: 'Double élimination' },
-  { valeur: 'autre',                 libelle: 'Autre' }
-];
+const formats = {
+  poules_phases_finales: 'Poules + phases finales',
+  elimination_directe: 'Élimination directe',
+  double_elimination: 'Double élimination',
+  autre: 'Autre'
+};
 
-const typesJoueurs = [
-  { valeur: 1, libelle: 'Individuel' },
-  { valeur: 2, libelle: 'Équipe de 2' },
-  { valeur: 3, libelle: 'Équipe de 3' },
-  { valeur: 4, libelle: 'Équipe de 4' }
-];
+const types = {
+  individuel: 'Individuel',
+  equipe2: 'Équipe de 2',
+  equipe3: 'Équipe de 3',
+  equipe4: 'Équipe de 4'
+};
 
-const statuts = [
-  { valeur: 'brouillon',           libelle: 'Brouillon' },
-  { valeur: 'inscriptions_ouvertes', libelle: 'Inscriptions ouvertes' },
-  { valeur: 'en_cours',            libelle: 'En cours' },
-  { valeur: 'termine',             libelle: 'Terminé' }
-];
+const statuts = {
+  brouillon: 'Brouillon',
+  inscriptions: 'Inscriptions ouvertes',
+  en_cours: 'En cours',
+  termine: 'Terminé'
+};
 
-// Éléments de la page
 const zoneListe = document.getElementById('listeTournois');
-const boutonNouveau = document.getElementById('boutonNouveauTournoi');
-const zoneFormulaire = document.getElementById('formulaireTournoi');
+const boutonAjouter = document.getElementById('boutonAjouter');
+const fenetreFond = document.getElementById('fenetreFond');
+const formulaire = document.getElementById('formulaireTournoi');
+const titreFormulaire = document.getElementById('titreFormulaire');
+const messageFormulaire = document.getElementById('messageFormulaire');
+const boutonAnnuler = document.getElementById('boutonAnnuler');
+const recherche = document.getElementById('recherche');
 
-// Options d'un menu déroulant
-function remplirSelect(select, liste, valeurChoisie) {
-  select.innerHTML = liste
-    .map(o => `<option value="${o.valeur}"${o.valeur === valeurChoisie ? ' selected' : ''}>${o.libelle}</option>`)
-    .join('');
+let tournoiEnCours = null;
+let tousLesTournois = [];
+let estAdmin = false;
+
+function ouvrirFenetre(tournoi = null) {
+  tournoiEnCours = tournoi;
+  titreFormulaire.textContent = tournoi ? 'Modifier le tournoi' : 'Nouveau tournoi';
+  messageFormulaire.textContent = '';
+  document.getElementById('champNom').value = tournoi?.nom || '';
+  document.getElementById('champDate').value = tournoi?.date_tournoi || '';
+  document.getElementById('champLieu').value = tournoi?.lieu || '';
+  document.getElementById('champType').value = tournoi?.type_participation || 'individuel';
+  document.getElementById('champFormat').value = tournoi?.format || 'poules_phases_finales';
+  document.getElementById('champQualifies').value = tournoi?.qualifies_par_poule ?? 2;
+  document.getElementById('champPetiteFinale').checked = !!tournoi?.petite_finale;
+  document.getElementById('champStatut').value = tournoi?.statut || 'brouillon';
+  fenetreFond.classList.add('ouverte');
 }
 
-// Affiche la liste des tournois
-async function afficherListe() {
-  const admin = await estAdministrateur();
-  if (boutonNouveau) boutonNouveau.style.display = admin ? '' : 'none';
+function fermerFenetre() {
+  fenetreFond.classList.remove('ouverte');
+  tournoiEnCours = null;
+}
+
+function libelleStatut(v) { return statuts[v] || v; }
+function libelleFormat(v) { return formats[v] || v; }
+
+function afficherLignes(liste) {
+  if (!liste.length) {
+    zoneListe.innerHTML = '<p class="discret">Aucun tournoi.</p>';
+    return;
+  }
+  zoneListe.innerHTML = liste.map(t => {
+    const demarre = t.statut === 'en_cours' || t.statut === 'termine';
+    return `
+      <div class="ligne-tournoi${t.statut === 'termine' ? ' termine' : ''}">
+        <div>
+          <strong>${t.nom}</strong>
+          <div class="details">${t.date_tournoi || ''} · ${t.lieu || ''} · ${types[t.type_participation] || ''}</div>
+        </div>
+        <div>
+          <span class="etiquette">${libelleStatut(t.statut)}</span>
+          <span class="etiquette">${libelleFormat(t.format)}</span>
+        </div>
+        ${estAdmin ? `<div class="actions" style="width:100%">
+          <button class="bouton secondaire" data-modifier="${t.id}">Modifier</button>
+          ${demarre ? '' : `<button class="bouton secondaire" data-supprimer="${t.id}">Supprimer</button>`}
+        </div>` : ''}
+      </div>`;
+  }).join('');
+}
+
+function filtrer() {
+  const q = recherche.value.trim().toLowerCase();
+  if (!q) return afficherLignes(tousLesTournois);
+  afficherLignes(tousLesTournois.filter(t =>
+    (t.nom || '').toLowerCase().includes(q) || (t.lieu || '').toLowerCase().includes(q)
+  ));
+}
+
+async function chargerTournois() {
+  estAdmin = await estAdministrateur();
+  boutonAjouter.style.display = estAdmin ? '' : 'none';
 
   const { data, error } = await supabase
     .from('tournois')
     .select('*')
-    .order('date_debut', { ascending: false });
+    .order('date_tournoi', { ascending: false });
 
   if (error) {
     zoneListe.innerHTML = `<p>Erreur : ${error.message}</p>`;
     return;
   }
-  if (!data || data.length === 0) {
-    zoneListe.innerHTML = '<p>Aucun tournoi pour le moment.</p>';
+  tousLesTournois = data || [];
+  filtrer();
+}
+
+boutonAjouter.addEventListener('click', () => ouvrirFenetre());
+boutonAnnuler.addEventListener('click', fermerFenetre);
+recherche.addEventListener('input', filtrer);
+
+formulaire.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const donnees = {
+    nom: document.getElementById('champNom').value.trim(),
+    date_tournoi: document.getElementById('champDate').value,
+    lieu: document.getElementById('champLieu').value.trim() || null,
+    type_participation: document.getElementById('champType').value,
+    format: document.getElementById('champFormat').value,
+    qualifies_par_poule: Number(document.getElementById('champQualifies').value) || 2,
+    petite_finale: document.getElementById('champPetiteFinale').checked,
+    statut: document.getElementById('champStatut').value
+  };
+
+  const resultat = tournoiEnCours
+    ? await supabase.from('tournois').update(donnees).eq('id', tournoiEnCours.id)
+    : await supabase.from('tournois').insert(donnees);
+
+  if (resultat.error) {
+    messageFormulaire.textContent = 'Erreur : ' + resultat.error.message;
     return;
   }
+  fermerFenetre();
+  chargerTournois();
+});
 
-  zoneListe.innerHTML = data.map(t => `
-    <div class="carte-tournoi">
-      <strong>${t.nom}</strong><br>
-      ${t.date_debut || ''} · ${t.lieu || ''}<br>
-      ${libelleStatut(t.statut)} · ${libelleFormat(t.format)}
-      ${admin ? `<div class="actions">
-        <button data-modifier="${t.id}">Modifier</button>
-        <button data-supprimer="${t.id}">Supprimer</button>
-      </div>` : ''}
-    </div>
-  `).join('');
-}
-
-function libelleStatut(v) {
-  const s = statuts.find(x => x.valeur === v);
-  return s ? s.libelle : v;
-}
-
-function libelleFormat(v) {
-  const f = formats.find(x => x.valeur === v);
-  return f ? f.libelle : v;
-}
-
-// Ouvre le formulaire (création ou modification)
-async function ouvrirFormulaire(tournoi = null) {
-  zoneFormulaire.style.display = '';
-  zoneFormulaire.innerHTML = `
-    <h2>${tournoi ? 'Modifier le tournoi' : 'Nouveau tournoi'}</h2>
-    <label>Nom<br><input id="fNom" type="text" value="${tournoi?.nom || ''}" required></label><br>
-    <label>Date de début<br><input id="fDate" type="date" value="${tournoi?.date_debut || ''}"></label><br>
-    <label>Lieu<br><input id="fLieu" type="text" value="${tournoi?.lieu || ''}"></label><br>
-    <label>Type de joueurs<br><select id="fType"></select></label><br>
-    <label>Format<br><select id="fFormat"></select></label><br>
-    <label>Statut<br><select id="fStatut"></select></label><br>
-    <button id="fEnregistrer">Enregistrer</button>
-    <button id="fAnnuler">Annuler</button>
-    <p id="fErreur" style="color:#ff7777"></p>
-  `;
-  remplirSelect(document.getElementById('fType'), typesJoueurs, tournoi?.type_joueurs ?? 1);
-  remplirSelect(document.getElementById('fFormat'), formats, tournoi?.format || 'poules_phases_finales');
-  remplirSelect(document.getElementById('fStatut'), statuts, tournoi?.statut || 'brouillon');
-
-  document.getElementById('fAnnuler').onclick = () => {
-    zoneFormulaire.style.display = 'none';
-    zoneFormulaire.innerHTML = '';
-  };
-
-  document.getElementById('fEnregistrer').onclick = async () => {
-    const erreur = document.getElementById('fErreur');
-    const donnees = {
-      nom: document.getElementById('fNom').value.trim(),
-      date_debut: document.getElementById('fDate').value || null,
-      lieu: document.getElementById('fLieu').value.trim() || null,
-      type_joueurs: Number(document.getElementById('fType').value),
-      format: document.getElementById('fFormat').value,
-      statut: document.getElementById('fStatut').value
-    };
-    if (!donnees.nom) {
-      erreur.textContent = 'Le nom est obligatoire.';
-      return;
-    }
-    const resultat = tournoi
-      ? await supabase.from('tournois').update(donnees).eq('id', tournoi.id)
-      : await supabase.from('tournois').insert(donnees);
-    if (resultat.error) {
-      erreur.textContent = 'Erreur : ' + resultat.error.message;
-      return;
-    }
-    zoneFormulaire.style.display = 'none';
-    zoneFormulaire.innerHTML = '';
-    afficherListe();
-  };
-}
-
-// Actions sur la liste (modifier / supprimer)
 zoneListe.addEventListener('click', async (e) => {
   const idModifier = e.target.dataset.modifier;
   const idSupprimer = e.target.dataset.supprimer;
 
   if (idModifier) {
-    const { data } = await supabase.from('tournois').select('*').eq('id', idModifier).single();
-    ouvrirFormulaire(data);
+    const tournoi = tousLesTournois.find(t => String(t.id) === idModifier);
+    ouvrirFenetre(tournoi);
   }
 
   if (idSupprimer) {
     if (!confirm('Supprimer ce tournoi ?')) return;
     const { error } = await supabase.from('tournois').delete().eq('id', idSupprimer);
     if (error) alert('Erreur : ' + error.message);
-    afficherListe();
+    chargerTournois();
   }
 });
 
-if (boutonNouveau) {
-  boutonNouveau.addEventListener('click', () => ouvrirFormulaire());
-}
-
-afficherListe();
+chargerTournois();

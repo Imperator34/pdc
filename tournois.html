@@ -12,8 +12,6 @@
   .ligne-tournoi .details{color:var(--discret);font-size:13px}
   .etiquette{font-size:11px;color:var(--or);border:1px solid var(--trait);border-radius:99px;padding:2px 8px;white-space:nowrap}
   #recherche{width:100%;max-width:420px;margin-bottom:16px}
-  #zoneFiche{display:none;margin-top:20px}
-  #zoneFiche.ouverte{display:block}
   #boutonAjouter{display:none;margin-bottom:16px}
   .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
   .champ{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
@@ -35,11 +33,6 @@
   <input id="recherche" type="search" placeholder="Rechercher un tournoi ou un lieu…">
 
   <section id="listeTournois"></section>
-
-  <section id="zoneFiche">
-    <div class="carte" id="contenuFiche"></div>
-    <div class="actions" id="actionsFiche"></div>
-  </section>
 </main>
 
 <div class="fenetre-fond" id="fenetreFond">
@@ -62,30 +55,25 @@
         </div>
         <div class="champ"><label for="champFormat">Format *</label>
           <select id="champFormat" required>
-            <option value="poules_finales">Poules + phases finales</option>
+            <option value="poules_phases_finales">Poules + phases finales</option>
             <option value="elimination_directe">Élimination directe</option>
             <option value="double_elimination">Double élimination</option>
+            <option value="autre">Autre</option>
           </select>
         </div>
       </div>
       <div class="ligne-double">
-        <div class="champ"><label for="champManches">Format de match *</label>
-          <select id="champManches" required>
-            <option value="3">3 manches gagnantes</option>
-            <option value="5">5 manches gagnantes</option>
+        <div class="champ"><label for="champQualifies">Qualifiés par poule</label><input id="champQualifies" type="number" min="1" value="2"></div>
+        <div class="champ"><label for="champStatut">Statut</label>
+          <select id="champStatut">
+            <option value="brouillon">Brouillon</option>
+            <option value="inscriptions">Inscriptions ouvertes</option>
+            <option value="en_cours">En cours</option>
+            <option value="termine">Terminé</option>
           </select>
         </div>
-        <div class="champ"><label for="champQualifies">Qualifiés par poule</label><input id="champQualifies" type="number" min="1" value="2"></div>
       </div>
       <label class="case"><input type="checkbox" id="champPetiteFinale"> Petite finale (3e place)</label>
-      <div class="champ" style="margin-top:12px"><label for="champStatut">Statut</label>
-        <select id="champStatut">
-          <option value="brouillon">Brouillon</option>
-          <option value="inscriptions_ouvertes">Inscriptions ouvertes</option>
-          <option value="en_cours">En cours</option>
-          <option value="termine">Terminé</option>
-        </select>
-      </div>
       <p id="messageFormulaire" class="discret"></p>
       <div class="actions">
         <button type="submit" class="bouton">Enregistrer</button>
