@@ -98,7 +98,7 @@ function filtrer() {
 
 async function chargerTournois() {
   estAdmin = await estAdministrateur();
-  boutonAjouter.style.display = estAdmin ? '' : 'none';
+  boutonAjouter.style.display = estAdmin ? 'inline-block' : 'none';
 
   const { data, error } = await supabase
     .from('tournois')
