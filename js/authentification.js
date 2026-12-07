@@ -71,5 +71,8 @@ if (formulaire) {
 
     zoneMessage.style.color = '#75d9a1';
     zoneMessage.textContent = '🟢 Connexion réussie ! Bienvenue.';
+    setTimeout(() => {
+      window.location.href = 'index.html';
+    }, 800);
   });
 }

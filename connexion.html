@@ -4,39 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Connexion – Paulhan Darts Club</title>
+<link rel="stylesheet" href="css/style.css">
 <style>
-  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0b1530;color:#f5f3eb;font-family:Arial,sans-serif;text-align:center}
-  img{width:140px;margin-bottom:16px}
-  h1{color:#ff8a1f;margin:0 0 6px}
-  p{color:#f5c518;margin:0 0 18px}
-  form{display:flex;flex-direction:column;gap:12px;width:300px;max-width:90vw}
-  label{text-align:left;font-size:13px;color:#aab6d3}
-  input{padding:10px;border-radius:6px;border:1px solid rgba(216,226,255,.25);background:#14224a;color:#f5f3eb;font-size:15px}
-  input:focus{outline:2px solid #f5c518}
-  button{padding:11px;border:0;border-radius:6px;background:#ff8a1f;color:#171b2a;font-weight:700;font-size:15px;cursor:pointer}
-  button:hover{background:#ffa247}
+  .blocconnexion{max-width:380px;margin:40px auto;text-align:center}
+  .blocconnexion img{width:120px;margin-bottom:12px}
+  .blocconnexion form{display:flex;flex-direction:column;gap:12px;text-align:left}
+  .blocconnexion label{font-size:13px;color:#aab6d3}
+  .blocconnexion input{padding:10px;border-radius:6px;border:1px solid rgba(216,226,255,.25);background:#0b1530;color:#f5f3eb;font-size:15px}
+  .blocconnexion input:focus{outline:2px solid #f5c518}
+  .blocconnexion button{padding:11px;border:0;border-radius:6px;background:#ff8a1f;color:#171b2a;font-weight:700;font-size:15px;cursor:pointer}
+  .blocconnexion button:hover{background:#ffa247}
   #message{margin-top:14px;font-size:14px;min-height:20px;color:#aab6d3}
-  a{color:#aab6d3;font-size:13px;margin-top:18px}
 </style>
 </head>
 <body>
-  <img src="public/images/logopdc.png" alt="Logo PDC">
-  <h1>Paulhan Darts Club</h1>
-  <p>Connexion administrateur</p>
+  <main class="contenu">
+    <div class="carte blocconnexion">
+      <img src="public/images/logopdc.png" alt="Logo PDC">
+      <h1>Connexion</h1>
+      <p class="soustitre">Espace administrateur</p>
 
-  <form id="formConnexion">
-    <label for="email">Adresse e-mail</label>
-    <input type="email" id="email" autocomplete="username" required>
+      <form id="formConnexion">
+        <label for="email">Adresse e-mail</label>
+        <input type="email" id="email" autocomplete="username" required>
 
-    <label for="motdepasse">Mot de passe</label>
-    <input type="password" id="motdepasse" autocomplete="current-password" required>
+        <label for="motdepasse">Mot de passe</label>
+        <input type="password" id="motdepasse" autocomplete="current-password" required>
 
-    <button type="submit">Se connecter</button>
-  </form>
+        <button type="submit">Se connecter</button>
+      </form>
 
-  <div id="message"></div>
-  <a href="index.html">← Retour à l'accueil</a>
+      <div id="message"></div>
+    </div>
+  </main>
 
+  <script type="module" src="js/menu.js"></script>
   <script type="module" src="js/authentification.js"></script>
 </body>
 </html>

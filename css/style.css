@@ -1,0 +1,203 @@
+/* ============================================
+   Paulhan Darts Club (PDC) - Style commun
+   ============================================ */
+
+:root{
+  --nuit:#0b1530;
+  --carte:#14224a;
+  --carte2:#182a56;
+  --orange:#ff8a1f;
+  --or:#f5c518;
+  --creme:#f5f3eb;
+  --discret:#aab6d3;
+  --trait:rgba(216,226,255,.15);
+  --vert:#75d9a1;
+  --rouge:#ff7777;
+  --largeurmenu:230px;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:var(--nuit);
+  color:var(--creme);
+  font-family:Arial,sans-serif;
+}
+
+/* ---------- Page avec menu (structure générale) ---------- */
+.menulateral{
+  position:fixed;
+  top:0;left:0;bottom:0;
+  width:var(--largeurmenu);
+  background:#0e1a3b;
+  border-right:1px solid var(--trait);
+  display:flex;
+  flex-direction:column;
+  padding:18px 12px;
+  overflow-y:auto;
+  z-index:30;
+}
+.menulogo{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-decoration:none;
+  margin-bottom:18px;
+}
+.menulogo img{width:110px;margin-bottom:8px}
+.menulogo span{color:var(--orange);font-weight:700;font-size:15px;text-align:center}
+
+.menuliens{display:flex;flex-direction:column;gap:4px;flex:1}
+.menuliens a,
+.menuliens .bientot{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 12px;
+  border-radius:8px;
+  color:var(--creme);
+  text-decoration:none;
+  font-size:14px;
+}
+.menuliens a:hover{background:var(--carte)}
+.menuliens a.actif{background:var(--carte2);color:var(--or);font-weight:700}
+.menuliens .bientot{color:#6f7da3;cursor:not-allowed}
+.menuliens .bientot small{margin-left:auto;font-size:10px;color:#6f7da3}
+
+.menubas{
+  border-top:1px solid var(--trait);
+  padding-top:12px;
+  margin-top:12px;
+}
+.menubas a,
+.menubas button{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  padding:10px 12px;
+  border:0;
+  border-radius:8px;
+  background:transparent;
+  color:var(--creme);
+  text-decoration:none;
+  font-size:14px;
+  font-family:inherit;
+  cursor:pointer;
+  text-align:left;
+}
+.menubas a:hover,
+.menubas button:hover{background:var(--carte)}
+
+/* Barre du haut (visible sur téléphone et tablette) */
+.barrehaut{
+  display:none;
+  position:fixed;
+  top:0;left:0;right:0;
+  height:52px;
+  background:#0e1a3b;
+  border-bottom:1px solid var(--trait);
+  align-items:center;
+  gap:12px;
+  padding:0 12px;
+  z-index:40;
+}
+.barrehaut button{
+  background:var(--carte);
+  color:var(--creme);
+  border:1px solid var(--trait);
+  border-radius:6px;
+  font-size:20px;
+  padding:4px 10px;
+  cursor:pointer;
+}
+.barrehaut strong{color:var(--orange)}
+
+.fondmenu{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.55);
+  z-index:20;
+}
+
+/* ---------- Zone de contenu ---------- */
+.contenu{
+  margin-left:var(--largeurmenu);
+  padding:28px 32px;
+  min-height:100vh;
+}
+.contenu h1{color:var(--orange);margin:0 0 6px}
+.contenu .soustitre{color:var(--or);margin:0 0 22px}
+
+/* ---------- Cartes, boutons, formulaires ---------- */
+.carte{
+  background:linear-gradient(145deg,var(--carte),#111e41);
+  border:1px solid var(--trait);
+  border-radius:12px;
+  padding:18px 20px;
+  margin-bottom:16px;
+}
+.carte h2{margin:0 0 10px;font-size:17px;color:#fff}
+
+.bouton{
+  display:inline-block;
+  padding:11px 16px;
+  border:0;
+  border-radius:6px;
+  background:var(--orange);
+  color:#171b2a;
+  font-weight:700;
+  font-size:15px;
+  text-decoration:none;
+  cursor:pointer;
+}
+.bouton:hover{background:#ffa247}
+
+label{font-size:13px;color:var(--discret)}
+input,select,textarea{
+  padding:10px;
+  border-radius:6px;
+  border:1px solid rgba(216,226,255,.25);
+  background:var(--carte);
+  color:var(--creme);
+  font-size:15px;
+  font-family:inherit;
+}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--or)}
+
+.message{font-size:14px;min-height:20px;color:var(--discret)}
+
+/* ---------- Page centrée (connexion, sans menu) ---------- */
+.pagecentree{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+.pagecentree img{width:140px;margin-bottom:16px}
+.pagecentree h1{color:var(--orange);margin:0 0 6px}
+.pagecentree p{color:var(--or);margin:0 0 18px}
+.pagecentree form{display:flex;flex-direction:column;gap:12px;width:300px;max-width:90vw}
+.pagecentree label{text-align:left}
+.pagecentree button{
+  padding:11px;border:0;border-radius:6px;
+  background:var(--orange);color:#171b2a;
+  font-weight:700;font-size:15px;cursor:pointer;
+}
+.pagecentree button:hover{background:#ffa247}
+.pagecentree #message{margin-top:14px;font-size:14px;min-height:20px;color:var(--discret)}
+.pagecentree a{color:var(--discret);font-size:13px;margin-top:18px}
+
+/* ---------- Tablette et téléphone ---------- */
+@media(max-width:860px){
+  .barrehaut{display:flex}
+  .menulateral{transform:translateX(-100%);transition:transform .2s}
+  .menulateral.ouvert{transform:translateX(0)}
+  .menulateral.ouvert ~ .fondmenu{display:block}
+  .contenu{margin-left:0;padding:70px 16px 24px}
+}
