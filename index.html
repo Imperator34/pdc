@@ -9,11 +9,25 @@
   img{width:180px;margin-bottom:20px}
   h1{color:#ff8a1f;margin:0 0 8px}
   p{color:#f5c518}
+  #etatBase{margin-top:14px;font-size:14px;color:#aab6d3}
 </style>
 </head>
 <body>
   <img src="public/images/logopdc.png" alt="Logo PDC">
   <h1>Paulhan Darts Club</h1>
   <p>🎯 Site en construction – bientôt en ligne !</p>
+  <p id="etatBase">⏳ Test de connexion à la base…</p>
+<script type="module">
+    import { testerConnexion } from './js/supabaseClient.js';
+
+    const zone = document.getElementById('etatBase');
+    const resultat = await testerConnexion();
+
+    if (resultat.ok) {
+      zone.textContent = '🟢 Connexion à la base OK';
+    } else {
+      zone.textContent = '🔴 Erreur de connexion : ' + resultat.message;
+    }
+  </script>
 </body>
 </html>
