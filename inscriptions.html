@@ -26,10 +26,12 @@
     <h2 id="nomTournoi">Chargement du tournoi…</h2>
     <p id="detailsTournoi" class="discret"></p>
     <p id="compteurPlaces" class="soustitre"></p>
+    <div id="jaugeRemplissage" class="jauge-remplissage" role="progressbar" aria-valuemin="0" aria-valuenow="0" aria-valuemax="0" aria-label="Remplissage du tournoi"><span id="barreRemplissage"></span></div>
     <p id="messagePage" class="message" role="status"></p>
   </section>
   <section class="carte">
     <h2>Inscrits</h2>
+    <div class="actions"><button id="copierListe" type="button" class="bouton secondaire">Copier la liste</button></div>
     <input id="rechercheInscrits" type="search" placeholder="Rechercher un nom, prénom ou club…" aria-label="Rechercher parmi les inscrits">
     <div id="listeInscrits" aria-live="polite"></div>
   </section>
@@ -45,6 +47,7 @@
     <div class="carte">
       <h2>Ajouter un invité</h2>
       <form id="formulaireInvite">
+        <div class="champ"><label for="selectionInviteConnue">Invité déjà connu</label><select id="selectionInviteConnue"><option value="">Nouvel invité…</option></select></div>
         <div class="champ"><label for="inviteNom">Nom *</label><input id="inviteNom" required></div>
         <div class="champ"><label for="invitePrenom">Prénom *</label><input id="invitePrenom" required></div>
         <div class="champ"><label for="inviteClub">Club d’origine</label><input id="inviteClub"></div>
@@ -58,6 +61,7 @@
 </main>
 <script type="module" src="js/menu.js"></script>
 <script type="module" src="js/inscriptions.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

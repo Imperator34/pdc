@@ -239,3 +239,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--or)}
   .chiffres-cles{grid-template-columns:1fr}
   .chiffre{flex-direction:row;justify-content:center;gap:12px}
 }
+/* Jauge de remplissage des tournois (S9 bis) */
+.jauge-remplissage{height:9px;margin:-12px 0 18px;overflow:hidden;border-radius:99px;background:var(--carte2);border:1px solid var(--trait)}
+.jauge-remplissage span{display:block;height:100%;width:0;background:var(--orange);transition:width .25s ease,background-color .25s ease}
+.jauge-remplissage span.presque-plein{background:var(--or)}
+.jauge-remplissage span.complet{background:var(--rouge)}
+.titre-attente{margin:18px 0 6px;color:var(--or);font-size:15px}
