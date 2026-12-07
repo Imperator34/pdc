@@ -1,5 +1,5 @@
 import { supabase } from './supabaseClient.js';
-import { estAdmin } from './authentification.js';
+import { estAdministrateur } from './authentification.js';
 
 const listeMembres = document.getElementById('listeMembres');
 const recherche = document.getElementById('recherche');
@@ -16,6 +16,7 @@ const boutonAnnuler = document.getElementById('boutonAnnuler');
 let membres = [];
 let membreCourant = null;
 let modeEdition = false;
+let admin = false;
 
 async function chargerMembres() {
   const { data, error } = await supabase
@@ -74,7 +75,7 @@ function afficherFiche(m) {
     contenuFiche.append(p);
   });
   actionsFiche.innerHTML = '';
-  if (estAdmin()) {
+  if (admin) {
     const boutonModifier = document.createElement('button');
     boutonModifier.className = 'bouton';
     boutonModifier.textContent = 'Modifier';
@@ -159,6 +160,10 @@ formulaire.addEventListener('submit', enregistrerMembre);
 boutonAnnuler.addEventListener('click', fermerFormulaire);
 boutonAjouter.addEventListener('click', () => ouvrirFormulaire(false));
 
-if (estAdmin()) boutonAjouter.style.display = 'inline-block';
+async function demarrer() {
+  admin = await estAdministrateur();
+  if (admin) boutonAjouter.style.display = 'inline-block';
+  await chargerMembres();
+}
 
-chargerMembres();
+demarrer();
