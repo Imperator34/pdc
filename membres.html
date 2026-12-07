@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Membres – Paulhan Darts Club</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .ligne-membre{padding:12px 14px;border-bottom:1px solid var(--trait);cursor:pointer;border-radius:6px}
+  .ligne-membre:hover{background:var(--carte2)}
+  .ligne-membre.archive{opacity:.55}
+  .etiquette{font-size:11px;color:var(--discret);margin-left:8px;border:1px solid var(--trait);border-radius:99px;padding:2px 8px}
+  #recherche{width:100%;max-width:420px;margin-bottom:16px}
+  #zoneFiche{display:none;margin-top:20px}
+  #zoneFiche.ouverte{display:block}
+  #boutonAjouter{display:none;margin-bottom:16px}
+</style>
+</head>
+<body>
+  <main class="contenu">
+    <h1>👥 Membres</h1>
+    <p class="soustitre">Liste du club</p>
+
+    <button type="button" class="bouton" id="boutonAjouter">+ Ajouter un membre</button>
+    <input type="search" id="recherche" placeholder="Rechercher un nom ou un prénom…">
+
+    <section class="carte" id="listeMembres">
+      <p class="message">⏳ Chargement…</p>
+    </section>
+
+    <section class="carte" id="zoneFiche"></section>
+  </main>
+
+  <script type="module" src="js/menu.js"></script>
+  <script type="module" src="js/membres.js"></script>
+</body>
+</html>

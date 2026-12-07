@@ -9,7 +9,7 @@ import { utilisateurConnecte, seDeconnecter } from './authentification.js';
 // disponible : false = page grisée "bientôt" (passer à true quand la page existe)
 const pages = [
   { icone: '🏠', nom: 'Accueil',     fichier: 'index.html',        disponible: true  },
-  { icone: '👥', nom: 'Membres',     fichier: 'membres.html',      disponible: false },
+  { icone: '👥', nom: 'Membres',     fichier: 'membres.html',      disponible: true  },
   { icone: '🎯', nom: 'Tournois',    fichier: 'tournois.html',     disponible: false },
   { icone: '🏆', nom: 'Classements', fichier: 'classements.html',  disponible: false }
 ];
