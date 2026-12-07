@@ -52,6 +52,7 @@ function ouvrirFenetre(tournoi = null) {
   document.getElementById('champQualifies').value = tournoi?.qualifies_par_poule ?? 2;
   document.getElementById('champPetiteFinale').checked = !!tournoi?.petite_finale;
   document.getElementById('champStatut').value = tournoi?.statut || 'brouillon';
+  document.getElementById('champPlacesMax').value = tournoi?.places_max ?? '';
   fenetreFond.classList.add('ouverte');
 }
 
@@ -74,16 +75,17 @@ function afficherLignes(liste) {
       <div class="ligne-tournoi${t.statut === 'termine' ? ' termine' : ''}">
         <div>
           <strong>${t.nom}</strong>
-          <div class="details">${t.date_tournoi || ''} · ${t.lieu || ''} · ${types[t.type_participation] || ''}</div>
+          <div class="details">${t.date_tournoi || ''} · ${t.lieu || ''} · ${types[t.type_participation] || ''}${t.places_max != null ? ` · Places : ${t.places_max}` : ''}</div>
         </div>
         <div>
           <span class="etiquette">${libelleStatut(t.statut)}</span>
           <span class="etiquette">${libelleFormat(t.format)}</span>
         </div>
-        ${estAdmin ? `<div class="actions" style="width:100%">
-          <button class="bouton secondaire" data-modifier="${t.id}">Modifier</button>
-          ${demarre ? '' : `<button class="bouton secondaire" data-supprimer="${t.id}">Supprimer</button>`}
-        </div>` : ''}
+        <div class="actions" style="width:100%">
+          <a class="bouton secondaire" href="inscriptions.html?id=${encodeURIComponent(t.id)}">Inscriptions</a>
+          ${estAdmin ? `<button class="bouton secondaire" data-modifier="${t.id}">Modifier</button>
+          ${demarre ? '' : `<button class="bouton secondaire" data-supprimer="${t.id}">Supprimer</button>`}` : ''}
+        </div>
       </div>`;
   }).join('');
 }
@@ -127,7 +129,8 @@ formulaire.addEventListener('submit', async (e) => {
     format: document.getElementById('champFormat').value,
     qualifies_par_poule: Number(document.getElementById('champQualifies').value) || 2,
     petite_finale: document.getElementById('champPetiteFinale').checked,
-    statut: document.getElementById('champStatut').value
+    statut: document.getElementById('champStatut').value,
+    places_max: document.getElementById('champPlacesMax').value === '' ? null : Number(document.getElementById('champPlacesMax').value)
   };
 
   const resultat = tournoiEnCours

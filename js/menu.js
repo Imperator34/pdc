@@ -22,7 +22,7 @@ if (pageCourante === '') pageCourante = 'index.html';
 let liensHtml = '';
 pages.forEach((page) => {
   if (page.disponible) {
-    const actif = page.fichier === pageCourante ? ' class="actif"' : '';
+    const actif = page.fichier === pageCourante || (page.fichier === 'tournois.html' && pageCourante === 'inscriptions.html') ? ' class="actif"' : '';
     liensHtml += `<a href="${page.fichier}"${actif}><span>${page.icone}</span>${page.nom}</a>`;
   } else {
     liensHtml += `<span class="bientot"><span>${page.icone}</span>${page.nom}<small>bientôt</small></span>`;

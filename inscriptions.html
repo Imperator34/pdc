@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inscriptions – Paulhan Darts Club</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  #rechercheInscrits{width:100%;max-width:420px;margin:10px 0 16px}
+  .ligne-inscrit{padding:12px 14px;border-bottom:1px solid var(--trait);border-radius:6px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .ligne-inscrit:hover{background:var(--carte2)}
+  .etiquette{font-size:11px;color:var(--or);border:1px solid var(--trait);border-radius:99px;padding:2px 8px;white-space:nowrap;margin-left:6px}
+  .champ{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+  .champ label{font-size:13px;color:var(--discret)}
+  .champ input,.champ select{padding:10px;border-radius:6px;border:1px solid var(--trait);background:var(--carte2);color:inherit}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .grille-formulaires{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="contenu">
+  <h1>Inscriptions au tournoi</h1>
+  <p><a class="bouton secondaire" href="tournois.html">← Retour aux tournois</a></p>
+  <section class="carte" aria-live="polite">
+    <h2 id="nomTournoi">Chargement du tournoi…</h2>
+    <p id="detailsTournoi" class="discret"></p>
+    <p id="compteurPlaces" class="soustitre"></p>
+    <p id="messagePage" class="message" role="status"></p>
+  </section>
+  <section class="carte">
+    <h2>Inscrits</h2>
+    <input id="rechercheInscrits" type="search" placeholder="Rechercher un nom, prénom ou club…" aria-label="Rechercher parmi les inscrits">
+    <div id="listeInscrits" aria-live="polite"></div>
+  </section>
+  <section id="zoneFormulaires" class="grille-formulaires" hidden>
+    <div class="carte">
+      <h2>Inscrire un membre</h2>
+      <form id="formulaireMembre">
+        <div class="champ"><label for="selectionMembre">Membre *</label><select id="selectionMembre" required><option value="">Choisir un membre…</option></select></div>
+        <p id="messageMembre" class="message" role="status"></p>
+        <div class="actions"><button type="submit" class="bouton">Inscrire le membre</button></div>
+      </form>
+    </div>
+    <div class="carte">
+      <h2>Ajouter un invité</h2>
+      <form id="formulaireInvite">
+        <div class="champ"><label for="inviteNom">Nom *</label><input id="inviteNom" required></div>
+        <div class="champ"><label for="invitePrenom">Prénom *</label><input id="invitePrenom" required></div>
+        <div class="champ"><label for="inviteClub">Club d’origine</label><input id="inviteClub"></div>
+        <div class="champ"><label for="inviteTelephone">Téléphone</label><input id="inviteTelephone" type="tel"></div>
+        <div class="champ"><label for="inviteEmail">E-mail</label><input id="inviteEmail" type="email"></div>
+        <p id="messageInvite" class="message" role="status"></p>
+        <div class="actions"><button type="submit" class="bouton">Ajouter et inscrire l’invité</button></div>
+      </form>
+    </div>
+  </section>
+</main>
+<script type="module" src="js/menu.js"></script>
+<script type="module" src="js/inscriptions.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
